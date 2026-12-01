@@ -4,6 +4,10 @@ on:
   schedule:
     # 11:50 PM Central (05:50 UTC next day, i.e. CST) on Sunday, Monday and Thursday nights.
     - cron: '50 5 * * 1,2,5'
+    # Daily morning refresh so the site is fully up to date by 8 AM Central.
+    # Cron is UTC and GitHub can start scheduled runs late, so run ahead of 8 AM in both
+    # CST (UTC-6) and CDT (UTC-5): 12:17 and 13:17 UTC = 6:17 + 7:17 AM CST / 7:17 + 8:17 AM CDT.
+    - cron: '17 12,13 * * *'
   workflow_dispatch: {}   # "Run workflow" button for a manual refresh
   push:
     branches: [main]
